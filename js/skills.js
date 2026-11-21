@@ -27,6 +27,8 @@ const portfolioSkills = [
   { id: "rf-fpv", group: "elec", key: "skillname.fpv" },
   { id: "interfaces", group: "elec", key: "skillname.ui" },
   { id: "digital-logic", group: "elec", key: "skillname.logic" },
+  { id: "qt", group: "code", label: "Qt" },
+  { id: "cpp", group: "code", key: "skillname.cpp" },
   { id: "embedded-cpp", group: "code", key: "skillname.embedded" },
   { id: "asm", group: "code", key: "skillname.asm" },
   { id: "python", group: "code", key: "skillname.python" },
@@ -42,15 +44,15 @@ const portfolioSkills = [
 ];
 
 // School courses, in the order they appear on school.html (most recent first).
-// `termKey` is optional (semester shown next to the school).
+// `term` is the semester code (BA1–BA6, MA1–MA4), shown next to the school.
 const portfolioCourses = [
-  { id: "pdm", key: "course.pdm", schoolKey: "school.eth.ma", termKey: "term.a2026" },
-  { id: "pai", key: "course.pai", schoolKey: "school.eth.ma", termKey: "term.a2026" },
-  { id: "rm", key: "course.rm", schoolKey: "school.eth.ma", termKey: "term.a2026" },
-  { id: "cdm2", key: "course.cdm2", schoolKey: "school.epfl.ba" },
-  { id: "mcu", key: "course.mcu", schoolKey: "school.epfl.ba", termKey: "term.s2025" },
-  { id: "logic", key: "course.logic", schoolKey: "school.epfl.ba" },
-  { id: "cm2", key: "course.cm2", schoolKey: "school.epfl.ba" },
+  { id: "pdm", key: "course.pdm", schoolKey: "school.eth.ma", term: "MA1" },
+  { id: "pai", key: "course.pai", schoolKey: "school.eth.ma", term: "MA1" },
+  { id: "rm", key: "course.rm", schoolKey: "school.eth.ma", term: "MA1" },
+  { id: "cdm2", key: "course.cdm2", schoolKey: "school.epfl.ba", term: "BA4" },
+  { id: "mcu", key: "course.mcu", schoolKey: "school.epfl.ba", term: "BA4" },
+  { id: "logic", key: "course.logic", schoolKey: "school.epfl.ba", term: "BA3" },
+  { id: "cm2", key: "course.cm2", schoolKey: "school.epfl.ba", term: "BA2" },
 ];
 
 const PDM_STATEMENT = "https://pdm4ar.github.io/exercises/";
@@ -60,6 +62,12 @@ const PDM_STATEMENT = "https://pdm4ar.github.io/exercises/";
 // `statusKey` marks a project that is still being worked on.
 const portfolioProjects = [
   // ---------- Personal ----------
+  {
+    id: "creasoft", category: "personal", href: "creasoft.html", title: "CREASoft",
+    img: "assets/img/creasoft/view3d.png", alt: "3D view of a block wall in CREASoft",
+    yearKey: "creasoft.year", summaryKey: "creasoft.summary",
+    skills: ["qt", "cpp"],
+  },
   {
     id: "rc-car", category: "personal", href: "rc-car.html", title: "RC Car",
     img: "assets/img/rc-car/side.jpg", alt: "RC Car seen from the side",
@@ -88,65 +96,65 @@ const portfolioProjects = [
   // ---------- ETH: Planning and Decision Making for Autonomous Robots ----------
   {
     id: "pdm-graph", category: "school", course: "pdm", titleKey: "pdm.ex02", summaryKey: "pdm.ex02.d",
-    img: "assets/img/pdm4ar/graph.svg", alt: "Graph explored by breadth-first search",
+    img: "assets/img/pdm4ar/graph-result.png", alt: "Path found by my breadth-first search on a test grid",
     skills: ["graph-search", "python"],
-    detail: { team: "fact.solo", body: "proj.graph.body", cap: "proj.graph.cap", link: PDM_STATEMENT + "02-graphsearch.html" },
+    detail: { body: "proj.graph.body", cap: "proj.graph.cap", link: PDM_STATEMENT + "02-graphsearch.html" },
   },
   {
     id: "pdm-informed", category: "school", course: "pdm", titleKey: "pdm.ex03", summaryKey: "pdm.ex03.d",
-    img: "assets/img/pdm4ar/astar.svg", alt: "A* search on a grid with walls",
+    img: "assets/img/pdm4ar/astar-result.jpg", alt: "Path found by my A* on the New York road map test case",
     skills: ["graph-search", "python"],
-    detail: { team: "fact.solo", body: "proj.informed.body", cap: "proj.informed.cap", link: PDM_STATEMENT + "03-informedgraphsearch.html" },
+    detail: { body: "proj.informed.body", cap: "proj.informed.cap", link: PDM_STATEMENT + "03-informedgraphsearch.html" },
   },
   {
     id: "pdm-dp", category: "school", course: "pdm", titleKey: "pdm.ex04", summaryKey: "pdm.ex04.d",
-    img: "assets/img/pdm4ar/mdp.svg", alt: "Grid world with values and policy arrows",
+    img: "assets/img/pdm4ar/mdp-result.png", alt: "Policy computed by my value iteration on a test grid world",
     skills: ["mdp", "python"],
-    detail: { team: "fact.solo", body: "proj.dp.body", cap: "proj.dp.cap", link: PDM_STATEMENT + "04-dynamicprogramming.html" },
+    detail: { body: "proj.dp.body", cap: "proj.dp.cap", link: PDM_STATEMENT + "04-dynamicprogramming.html" },
   },
   {
     id: "pdm-dubins", category: "school", course: "pdm", titleKey: "pdm.ex05", summaryKey: "pdm.ex05.d",
-    img: "assets/img/pdm4ar/dubins.svg", alt: "Dubins path between two poses",
+    img: "assets/img/pdm4ar/dubins-result.png", alt: "Dubins path computed by my code: left turn, straight, left turn",
     skills: ["planning", "python"],
-    detail: { team: "fact.solo", body: "proj.dubins.body", cap: "pdm.cap.dubins", link: PDM_STATEMENT + "05-dubinspath.html" },
+    detail: { body: "proj.dubins.body", cap: "proj.dubins.cap", link: PDM_STATEMENT + "05-dubinspath.html" },
   },
   {
     id: "pdm-collision", category: "school", course: "pdm", titleKey: "pdm.ex06", summaryKey: "pdm.ex06.d",
-    img: "assets/img/pdm4ar/rrt.svg", alt: "RRT tree between obstacles",
-    skills: ["planning", "python"], statusKey: "pdm.wip",
-    detail: { team: "fact.solo", body: "proj.collision.body", cap: "proj.collision.cap", link: PDM_STATEMENT + "06-collisionchecking.html" },
+    img: "assets/img/pdm4ar/collision-result.png", alt: "Path and obstacles from my collision-checking tests",
+    skills: ["planning", "python"],
+    detail: { body: "proj.collision.body", cap: "proj.collision.cap", link: PDM_STATEMENT + "06-collisionchecking.html" },
   },
   {
     id: "pdm-spaceship", category: "school", course: "pdm", titleKey: "pdm.ex13", summaryKey: "pdm.ex13.d",
-    img: "assets/img/pdm4ar/spaceship.svg", alt: "Spaceship trajectory between planets and asteroids",
-    skills: ["trajopt", "planning", "python"], statusKey: "pdm.wip",
-    detail: { team: "fact.group", body: "proj.spaceship.body", cap: "proj.spaceship.cap", link: PDM_STATEMENT + "13-robust_spaceship_docking.html" },
+    img: "assets/img/pdm4ar/spaceship-result.png", alt: "Spaceship trajectory flown by our planner into the dock, between planets and asteroid tracks",
+    skills: ["trajopt", "planning", "python"],
+    detail: { body: "proj.spaceship.body", cap: "proj.spaceship.cap", link: PDM_STATEMENT + "13-robust_spaceship_docking.html" },
   },
   {
     id: "pdm-multiagent", category: "school", course: "pdm", titleKey: "pdm.ex14", summaryKey: "pdm.ex14.d",
     img: "assets/img/pdm4ar/multiagent.svg", alt: "Robots collecting goals in a warehouse",
     skills: ["multi-agent", "planning", "python"], statusKey: "pdm.wip",
-    detail: { team: "fact.group", body: "proj.multiagent.body", cap: "proj.multiagent.cap", link: PDM_STATEMENT + "14-multiagent_collection.html" },
+    detail: { body: "proj.multiagent.body", cap: "proj.multiagent.cap", link: PDM_STATEMENT + "14-multiagent_collection.html" },
   },
 
   // ---------- ETH: Probabilistic Artificial Intelligence ----------
   {
-    id: "pai-gp", category: "school", course: "pai", titleKey: "proj.gp.title", summaryKey: "proj.gp.summary",
+    id: "pai-gp", category: "school", course: "pai", gradeKey: "grade.pass", titleKey: "proj.gp.title", summaryKey: "proj.gp.summary",
     img: "assets/img/pai/gp.svg", alt: "Gaussian process with its uncertainty band",
     skills: ["gp", "python"],
-    detail: { team: "vac.team", heading: "proj.h.approach", body: "proj.gp.body", cap: "pai.cap.gp", closed: true },
+    detail: { heading: "proj.h.approach", body: "proj.gp.body", cap: "pai.cap.gp" },
   },
   {
-    id: "pai-swag", category: "school", course: "pai", titleKey: "proj.swag.title", summaryKey: "proj.swag.summary",
+    id: "pai-swag", category: "school", course: "pai", gradeKey: "grade.pass", titleKey: "proj.swag.title", summaryKey: "proj.swag.summary",
     img: "assets/img/pai/swag.svg", alt: "Class probabilities against a confidence threshold",
     skills: ["bayes-dl", "pytorch", "python"],
-    detail: { team: "fact.solo", heading: "proj.h.approach", body: "proj.swag.body", cap: "proj.swag.cap", closed: true },
+    detail: { heading: "proj.h.approach", body: "proj.swag.body", cap: "proj.swag.cap" },
   },
   {
-    id: "pai-bo", category: "school", course: "pai", titleKey: "proj.bo.title", summaryKey: "proj.bo.summary",
+    id: "pai-bo", category: "school", course: "pai", gradeKey: "grade.pass", titleKey: "proj.bo.title", summaryKey: "proj.bo.summary",
     img: "assets/img/pai/safe-bo.svg", alt: "Objective sampled inside a safe region",
-    skills: ["bo", "gp", "python"], statusKey: "pdm.wip",
-    detail: { team: "fact.solo", body: "proj.bo.body", cap: "proj.bo.cap", closed: true },
+    skills: ["bo", "gp", "python"],
+    detail: { body: "proj.bo.body", cap: "proj.bo.cap" },
   },
 
   // ---------- ETH: Robotic Materials ----------
@@ -218,7 +226,7 @@ function projectCount(n) {
 }
 
 function courseMeta(course) {
-  return [t(course.schoolKey), course.termKey && t(course.termKey)].filter(Boolean).join(" · ");
+  return [t(course.schoolKey), course.term].filter(Boolean).join(" · ");
 }
 
 function el(tag, className, text) {
@@ -272,7 +280,9 @@ function buildMiniCard(project, { showContext = false, showYear = false } = {}) 
   img.loading = "lazy";
   media.append(img);
   if (project.statusKey) media.append(el("span", "mini-card-status", t(project.statusKey)));
-  if (project.grade) {
+  if (project.gradeKey) {
+    media.append(el("span", "mini-card-grade", t(project.gradeKey)));
+  } else if (project.grade) {
     media.append(el("span", "mini-card-grade", t("card.grade").replace("{g}", project.grade)));
   } else if (project.category === "school" && !project.hideGrade) {
     media.append(el("span", "mini-card-grade is-ungraded", t("card.ungraded")));
@@ -376,11 +386,9 @@ function buildProjectPage(root) {
   const facts = [
     ["fact.course", t(course.key)],
     ["fact.school", t(course.schoolKey)],
-    course.termKey && ["fact.term", t(course.termKey)],
-    ["fact.team", t(d.team)],
+    course.term && ["fact.term", course.term],
     ["fact.status", t(project.statusKey || "pdm.done")],
-    ["fact.grade", project.grade ? project.grade.replace("/", " / ") : t("card.ungraded")],
-    d.closed && ["fact.code", t("fact.code.closed")],
+    ["fact.grade", project.gradeKey ? t(project.gradeKey) : project.grade ? project.grade.replace("/", " / ") : t("card.ungraded")],
   ].filter(Boolean);
   root.querySelector("#project-facts").replaceChildren(
     ...facts.map(([k, v]) => {

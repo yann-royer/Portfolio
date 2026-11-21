@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yann Royer — CREASoft</title>
+    <meta
+      name="description"
+      content="From the wall plan to the list of blocks to deliver: block layout software for concrete block manufacturers."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=43" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230f55c6' width='100' height='100' rx='6'/><text x='50' y='64' text-anchor='middle' font-size='46' font-weight='700' font-family='Arial Narrow, Arial, sans-serif' fill='%23ffffff'>YR</text></svg>" />
+  </head>
+  <body data-title-key="meta.title.creasoft" data-desc-key="creasoft.summary">
+    <a class="skip-link" href="#contenu" data-i18n="skip">Skip to content</a>
+
+    <div id="haut" class="top-anchor" tabindex="-1"></div>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="logo" href="index.html">Yann Royer</a>
+        <nav id="menu" class="nav" aria-label="Primary">
+          <a href="index.html#projets" data-i18n="nav.projects">Projects</a>
+          <a href="index.html#competences" data-i18n="nav.skills">Skills</a>
+          <a href="index.html#apropos" data-i18n="nav.about">About</a>
+          <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+            <button type="button" data-lang="de" aria-pressed="false">DE</button>
+          </div>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+            <span class="sr-only" data-i18n="menu">Menu</span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <article class="case">
+        <header class="case-hero wrap">
+          <div class="case-hero-copy">
+            <a class="back-link" href="personal.html" data-i18n="case.back">← All personal projects</a>
+            <h1>CREASoft</h1>
+            <p class="lead" data-i18n="creasoft.summary">From the wall plan to the list of blocks to deliver: block layout software for concrete block manufacturers.</p>
+            <ul class="tag-list" aria-label="Tools">
+              <li>C++17</li>
+              <li>Qt 6</li>
+              <li>Qt Quick 3D</li>
+            </ul>
+            <dl class="facts">
+              <div>
+                <dt data-i18n="fact.year">Year</dt>
+                <dd data-i18n="creasoft.year">Since August 2026</dd>
+              </div>
+              <div>
+                <dt data-i18n="fact.status">Status</dt>
+                <dd data-i18n="creasoft.status">Sold to Creabloc, still maintained</dd>
+              </div>
+              <div>
+                <dt data-i18n="fact.platforms">Platforms</dt>
+                <dd>Windows · macOS</dd>
+              </div>
+              <div>
+                <dt data-i18n="fact.website">Website</dt>
+                <dd><a class="text-link" href="https://creasoft.royer.contact" target="_blank" rel="noopener">creasoft.royer.contact</a></dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="case-media">
+            <img src="assets/img/creasoft/view3d.png" alt="3D view of an L-shaped block wall with a stepped end" />
+            <figcaption data-i18n="creasoft.cap.view3d">3D view of the wall</figcaption>
+          </figure>
+        </header>
+
+        <div class="case-body wrap-narrow">
+          <section class="case-section">
+            <h2 data-i18n="creasoft.h.origin">Where it comes from</h2>
+            <p data-i18n="creasoft.origin">Creabloc, based in the Marne region of France, has been making stackable concrete blocks since 2019. Studs on top and sockets underneath let the blocks fit together like big bricks, to build retaining walls, storage bays for grain or gravel, or safety barriers. After working there, I saw that they were missing layout software: a tool that says where each block goes and how many of each size are needed. I started writing it on my own, in my free time. I then showed it to the head of Creabloc, who liked it and bought it. I still maintain it, and I would like to sell it to other companies by summer 2027.</p>
+          </section>
+          <section class="case-section">
+            <h2 data-i18n="creasoft.h.what">What it does</h2>
+            <p data-i18n="creasoft.what">You draw the wall plan in 2D. Lengths, angles and parallel lines are set with constraints, as in a CAD program, and a solver updates the plan after each change. The software then places the blocks course by course, using the blocks saved in the inventory. The result is shown in 3D, and a PDF file gives the laying plan of each course and the number of blocks of each type.</p>
+            <p data-i18n="creasoft.inventory">The inventory holds the catalogue blocks with their dimensions and studs. Blocks can be added or edited, including special ones (stair, rounded, oblique, forked).</p>
+            <p data-i18n="creasoft.pdf">For each project, CREASoft exports a PDF file that the manufacturer can use to prepare the quote: a 3D view of the wall, the number of blocks of each type, then the laying plan of each course. Personal details have been removed from the example below.</p>
+            <p><a class="text-link" href="assets/docs/creasoft-dossier.pdf" target="_blank" rel="noopener" data-i18n="creasoft.pdf.link">See an example file (PDF, 5 pages)</a></p>
+          </section>
+          <section class="case-section">
+            <h2 data-i18n="creasoft.h.tech">How it is built</h2>
+            <p data-i18n="creasoft.tech">C++17 and Qt 6: Widgets for the interface, Qt Quick 3D for the 3D view. It is about 48,000 lines of code and runs on Windows and macOS. Tests built into the program check the constraint solver on a complex plan and on randomly generated ones.</p>
+          </section>
+        </div>
+
+        <div class="case-photos wrap">
+          <section class="photo-group">
+            <h2 data-i18n="creasoft.h.shots">Screenshots</h2>
+            <div class="photo-grid">
+              <figure class="photo">
+                <button type="button" class="shot" data-full="assets/img/creasoft/editor.png" data-caption-key="creasoft.cap.editor" data-caption="2D plan with constraints · Line and wall settings" aria-label="CREASoft 2D plan editor with constraints and the wall settings panel">
+                  <img src="assets/img/creasoft/editor.png" alt="CREASoft 2D plan editor with constraints and the wall settings panel" loading="lazy" />
+                </button>
+                <figcaption data-i18n="creasoft.cap.editor">2D plan with constraints · Line and wall settings</figcaption>
+              </figure>
+              <figure class="photo">
+                <button type="button" class="shot" data-full="assets/img/creasoft/drawing.png" data-caption-key="creasoft.cap.drawing" data-caption="Line view with dimensions" aria-label="Line view of the wall with its height and length dimensions">
+                  <img src="assets/img/creasoft/drawing.png" alt="Line view of the wall with its height and length dimensions" loading="lazy" />
+                </button>
+                <figcaption data-i18n="creasoft.cap.drawing">Line view with dimensions</figcaption>
+              </figure>
+              <figure class="photo">
+                <button type="button" class="shot" data-full="assets/img/creasoft/home.png" data-caption-key="creasoft.cap.home" data-caption="Home screen" aria-label="CREASoft home screen">
+                  <img src="assets/img/creasoft/home.png" alt="CREASoft home screen" loading="lazy" />
+                </button>
+                <figcaption data-i18n="creasoft.cap.home">Home screen</figcaption>
+              </figure>
+              <figure class="photo">
+                <button type="button" class="shot" data-full="assets/img/creasoft/inventory.png" data-caption-key="creasoft.cap.inventory" data-caption="Block inventory" aria-label="List of blocks in the inventory">
+                  <img src="assets/img/creasoft/inventory.png" alt="List of blocks in the inventory" loading="lazy" />
+                </button>
+                <figcaption data-i18n="creasoft.cap.inventory">Block inventory</figcaption>
+              </figure>
+              <figure class="photo">
+                <button type="button" class="shot" data-full="assets/img/creasoft/block.png" data-caption-key="creasoft.cap.block" data-caption="Block editor: dimensions and studs" aria-label="Block editor with dimension fields">
+                  <img src="assets/img/creasoft/block.png" alt="Block editor with dimension fields" loading="lazy" />
+                </button>
+                <figcaption data-i18n="creasoft.cap.block">Block editor: dimensions and studs</figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+
+        <nav class="case-nav wrap" aria-label="Projects">
+          <span></span>
+          <a class="case-nav-link is-next" href="rc-car.html">
+            <span class="case-nav-label" data-i18n="case.next">Next project</span>
+            <span class="case-nav-name">RC Car</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year"></span> Yann Royer</p>
+        <a href="#haut" data-i18n="footer.top">Back to top</a>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Photo">
+      <button type="button" class="lightbox-close" data-i18n-aria="lightbox.close" aria-label="Close">×</button>
+      <img alt="" />
+      <p class="lightbox-caption"></p>
+    </dialog>
+
+    <script src="js/i18n.js?v=49"></script>
+    <script src="js/main.js?v=26"></script>
+  </body>
+</html>
