@@ -33,6 +33,7 @@ const portfolioSkills = [
   { id: "mdp", group: "ai", key: "skillname.mdp" },
   { id: "trajopt", group: "ai", key: "skillname.trajopt" },
   { id: "multi-agent", group: "ai", key: "skillname.multiagent" },
+  { id: "cv", group: "ai", key: "skillname.cv" },
   { id: "gp", group: "ai", key: "skillname.gp" },
   { id: "bayes-dl", group: "ai", key: "skillname.bayesdl" },
   { id: "bo", group: "ai", key: "skillname.bo" },
@@ -45,6 +46,7 @@ const portfolioCourses = [
   { id: "pdm", key: "course.pdm", schoolKey: "school.eth.ma", term: "MA1" },
   { id: "pai", key: "course.pai", schoolKey: "school.eth.ma", term: "MA1" },
   { id: "rm", key: "course.rm", schoolKey: "school.eth.ma", term: "MA1" },
+  { id: "iacv", key: "course.iacv", schoolKey: "school.eth.ma", term: "MA1" },
   { id: "cdm2", key: "course.cdm2", schoolKey: "school.epfl.ba", term: "BA4" },
   { id: "mcu", key: "course.mcu", schoolKey: "school.epfl.ba", term: "BA4" },
   { id: "logic", key: "course.logic", schoolKey: "school.epfl.ba", term: "BA3" },
@@ -165,6 +167,32 @@ const portfolioProjects = [
     titleKey: "rm.title", summaryKey: "rm.summary",
     img: "assets/img/robotic-materials/phantom-cover.png", alt: "Render of the colon phantom used in the competition",
     skills: ["soft-robotics"], statusKey: "pdm.wip",
+  },
+
+  // ---------- ETH: Image Analysis and Computer Vision ----------
+  {
+    id: "iacv-compression", category: "school", course: "iacv", gradeKey: "grade.pass", titleKey: "iacv.comp.title", summaryKey: "iacv.comp.summary",
+    img: "assets/img/iacv/compression-result.png", alt: "Noisy board, its reconstruction from 20 numbers, and the original",
+    skills: ["cv", "python"],
+    detail: { heading: "proj.h.approach", body: "iacv.comp.body", cap: "iacv.comp.cap" },
+  },
+  {
+    id: "iacv-segmentation", category: "school", course: "iacv", titleKey: "iacv.seg.title", summaryKey: "iacv.seg.summary",
+    img: "assets/img/iacv/segmentation.svg", alt: "Image with foreground and background scribbles, and the resulting mask",
+    skills: ["cv", "python"], statusKey: "pdm.wip",
+    detail: { body: "iacv.seg.body", cap: "iacv.seg.cap" },
+  },
+  {
+    id: "iacv-stereo", category: "school", course: "iacv", titleKey: "iacv.stereo.title", summaryKey: "iacv.stereo.summary",
+    img: "assets/img/iacv/stereo.svg", alt: "Two cameras separated by a baseline seeing the same point",
+    skills: ["cv", "python"], statusKey: "pdm.wip",
+    detail: { body: "iacv.stereo.body", cap: "iacv.stereo.cap" },
+  },
+  {
+    id: "iacv-classification", category: "school", course: "iacv", titleKey: "iacv.cls.title", summaryKey: "iacv.cls.summary",
+    img: "assets/img/iacv/classification.svg", alt: "Image going through convolution layers to six class scores",
+    skills: ["cv", "pytorch", "python"], statusKey: "pdm.wip",
+    detail: { body: "iacv.cls.body", cap: "iacv.cls.cap" },
   },
 
   // ---------- EPFL ----------
