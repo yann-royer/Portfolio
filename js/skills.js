@@ -13,26 +13,21 @@ const skillGroups = [
 // `label` is used as is (proper names); `key` is looked up in i18n.js.
 const portfolioSkills = [
   { id: "solidworks", group: "mech", label: "SolidWorks" },
-  { id: "3d-printing", group: "mech", key: "skill.print" },
-  { id: "sheet-metal", group: "mech", key: "skillname.sheet" },
   { id: "flexures", group: "mech", key: "skillname.flexures" },
   { id: "balancing", group: "mech", key: "skillname.balancing" },
   { id: "fem", group: "mech", key: "skillname.fem" },
   { id: "machining", group: "mech", key: "skillname.machining" },
-  { id: "machine-elements", group: "mech", key: "skillname.machine" },
   { id: "soft-robotics", group: "mech", key: "skillname.soft" },
   { id: "arduino", group: "elec", label: "Arduino" },
-  { id: "sensors", group: "elec", key: "skillname.sensors" },
   { id: "motors", group: "elec", key: "skillname.motors" },
   { id: "rf-fpv", group: "elec", key: "skillname.fpv" },
-  { id: "interfaces", group: "elec", key: "skillname.ui" },
   { id: "digital-logic", group: "elec", key: "skillname.logic" },
-  { id: "qt", group: "code", label: "Qt" },
   { id: "cpp", group: "code", key: "skillname.cpp" },
   { id: "embedded-cpp", group: "code", key: "skillname.embedded" },
   { id: "asm", group: "code", key: "skillname.asm" },
   { id: "python", group: "code", key: "skillname.python" },
   { id: "pytorch", group: "code", key: "skillname.pytorch" },
+  { id: "ros2", group: "code", label: "ROS 2" },
   { id: "graph-search", group: "ai", key: "skillname.graphsearch" },
   { id: "planning", group: "ai", key: "skillname.planning" },
   { id: "mdp", group: "ai", key: "skillname.mdp" },
@@ -41,6 +36,7 @@ const portfolioSkills = [
   { id: "gp", group: "ai", key: "skillname.gp" },
   { id: "bayes-dl", group: "ai", key: "skillname.bayesdl" },
   { id: "bo", group: "ai", key: "skillname.bo" },
+  { id: "rl", group: "ai", key: "skillname.rl" },
 ];
 
 // School courses, in the order they appear on school.html (most recent first).
@@ -63,34 +59,40 @@ const PDM_STATEMENT = "https://pdm4ar.github.io/exercises/";
 const portfolioProjects = [
   // ---------- Personal ----------
   {
+    id: "pendulum", category: "personal", href: "pendulum.html", titleKey: "pend.title",
+    img: "assets/img/pendulum/single.jpg", alt: "Simulated Furuta pendulum in MuJoCo",
+    yearKey: "pend.year", summaryKey: "pend.summary",
+    skills: ["rl", "ros2"], statusKey: "pdm.wip",
+  },
+  {
     id: "creasoft", category: "personal", href: "creasoft.html", title: "CREASoft",
     img: "assets/img/creasoft/view3d.png", alt: "3D view of a block wall in CREASoft",
     yearKey: "creasoft.year", summaryKey: "creasoft.summary",
-    skills: ["qt", "cpp"],
+    skills: ["cpp"],
   },
   {
     id: "rc-car", category: "personal", href: "rc-car.html", title: "RC Car",
     img: "assets/img/rc-car/side.jpg", alt: "RC Car seen from the side",
     yearKey: "rc.year", summaryKey: "rc.summary",
-    skills: ["solidworks", "3d-printing", "sheet-metal", "arduino", "motors", "rf-fpv", "embedded-cpp"],
+    skills: ["solidworks", "arduino", "motors", "rf-fpv", "embedded-cpp"],
   },
   {
     id: "gorider", category: "personal", href: "gorider.html", title: "GoRider",
     img: "assets/img/gorider/grass-left.jpg", alt: "Blue and orange GoRider units in the grass",
     yearKey: "gorider.year", summaryKey: "gorider.summary",
-    skills: ["solidworks", "3d-printing", "arduino", "sensors", "embedded-cpp"],
+    skills: ["solidworks", "arduino", "embedded-cpp"],
   },
   {
     id: "lap-timer", category: "personal", href: "lap-timer.html", title: "Lap Timer",
     img: "assets/img/lap-timer/sensors.jpg", alt: "Orange Lap Timer with its ultrasonic sensor",
     yearKey: "lap.year", summaryKey: "lap.summary",
-    skills: ["solidworks", "3d-printing", "arduino", "sensors", "interfaces", "embedded-cpp"],
+    skills: ["solidworks", "arduino", "embedded-cpp"],
   },
   {
     id: "alarm", category: "personal", href: "alarm.html", title: "Alarm Clock Enhancer",
     img: "assets/img/alarm/assistant.jpg", alt: "Alarm Clock Enhancer with its relay and light sensor",
     yearKey: "alarm.year", summaryKey: "alarm.summary",
-    skills: ["solidworks", "3d-printing", "arduino", "sensors", "interfaces", "embedded-cpp"],
+    skills: ["solidworks", "arduino", "embedded-cpp"],
   },
 
   // ---------- ETH: Planning and Decision Making for Autonomous Robots ----------
@@ -161,8 +163,8 @@ const portfolioProjects = [
   {
     id: "robotic-materials", category: "school", course: "rm", href: "robotic-materials.html",
     titleKey: "rm.title", summaryKey: "rm.summary",
-    img: "assets/img/robotic-materials/course.svg", alt: "Schematic of the colon phantom course",
-    skills: ["soft-robotics", "sensors"], statusKey: "pdm.wip",
+    img: "assets/img/robotic-materials/phantom-cover.png", alt: "Render of the colon phantom used in the competition",
+    skills: ["soft-robotics"], statusKey: "pdm.wip",
   },
 
   // ---------- EPFL ----------
@@ -170,28 +172,28 @@ const portfolioProjects = [
     id: "flyforce", category: "school", grade: "5.25/6", course: "cdm2", href: "flyforce.html", title: "FlyForce",
     summaryKey: "ff.summary",
     img: "assets/img/flyforce/cover.jpg", alt: "CAD model of the FlyForce flexure force sensor",
-    skills: ["flexures", "balancing", "fem", "machining", "sensors"],
+    skills: ["flexures", "balancing", "fem", "machining"],
   },
   {
     id: "vacuum-robot", category: "school", course: "mcu", href: "vacuum-robot.html",
     grade: "6/6",
     titleKey: "vac.title", summaryKey: "vac.summary",
     img: "assets/img/vacuum/cover.svg", alt: "Happy face on the robot's 8×8 LED matrix",
-    skills: ["asm", "sensors", "motors", "interfaces"],
+    skills: ["asm", "motors"],
   },
   {
     id: "alarm-clock", category: "school", course: "logic", href: "fpga-alarm-clock.html",
     grade: "6/6",
     titleKey: "clock.title", summaryKey: "clock.summary",
     img: "assets/img/alarm-clock/cover.jpg", alt: "DE10-Lite FPGA board running the alarm clock",
-    skills: ["digital-logic", "interfaces"],
+    skills: ["digital-logic"],
   },
   {
     id: "winch", category: "school", course: "cm2", href: "forest-winch.html",
     grade: "6/6",
     titleKey: "winch.title", summaryKey: "winch.summary",
     img: "assets/img/winch/cover.jpg", alt: "Render of the hand-cranked forest winch",
-    skills: ["machine-elements"],
+    skills: ["machining"],
   },
 ];
 
