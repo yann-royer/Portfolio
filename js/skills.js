@@ -38,15 +38,16 @@ const portfolioSkills = [
   { id: "bayes-dl", group: "ai", key: "skillname.bayesdl" },
   { id: "bo", group: "ai", key: "skillname.bo" },
   { id: "rl", group: "ai", key: "skillname.rl" },
+  { id: "diffusion", group: "ai", key: "skillname.diffusion" },
 ];
 
 // School courses, in the order they appear on school.html (most recent first).
 // `term` is the semester code (BA1–BA6, MA1–MA4), shown next to the school.
 const portfolioCourses = [
-  { id: "pdm", key: "course.pdm", schoolKey: "school.eth.ma", term: "MA1" },
   { id: "pai", key: "course.pai", schoolKey: "school.eth.ma", term: "MA1" },
-  { id: "rm", key: "course.rm", schoolKey: "school.eth.ma", term: "MA1" },
+  { id: "pdm", key: "course.pdm", schoolKey: "school.eth.ma", term: "MA1" },
   { id: "iacv", key: "course.iacv", schoolKey: "school.eth.ma", term: "MA1" },
+  { id: "rm", key: "course.rm", schoolKey: "school.eth.ma", term: "MA1" },
   { id: "cdm2", key: "course.cdm2", schoolKey: "school.epfl.ba", term: "BA4" },
   { id: "mcu", key: "course.mcu", schoolKey: "school.epfl.ba", term: "BA4" },
   { id: "logic", key: "course.logic", schoolKey: "school.epfl.ba", term: "BA3" },
@@ -58,13 +59,15 @@ const PDM_STATEMENT = "https://pdm4ar.github.io/exercises/";
 // Projects with their own hand-written page have `href`.
 // Smaller projects have a `detail` block instead and are shown by project.html?p=<id>.
 // `statusKey` marks a project that is still being worked on.
+// `hidden: true` keeps a project in the code but takes it off the whole site
+// (lists, overview, skills); its skills disappear too if no other project uses them.
 const portfolioProjects = [
   // ---------- Personal ----------
   {
     id: "pendulum", category: "personal", href: "pendulum.html", titleKey: "pend.title",
     img: "assets/img/pendulum/single.jpg", alt: "Simulated Furuta pendulum in MuJoCo",
     yearKey: "pend.year", summaryKey: "pend.summary",
-    skills: ["rl", "ros2"], statusKey: "pdm.wip",
+    skills: ["rl", "ros2"], statusKey: "pdm.wip", hidden: true,
   },
   {
     id: "creasoft", category: "personal", href: "creasoft.html", title: "CREASoft",
@@ -143,22 +146,28 @@ const portfolioProjects = [
 
   // ---------- ETH: Probabilistic Artificial Intelligence ----------
   {
-    id: "pai-gp", category: "school", course: "pai", gradeKey: "grade.pass", titleKey: "proj.gp.title", summaryKey: "proj.gp.summary",
+    id: "pai-gp", category: "school", course: "pai", titleKey: "proj.gp.title", summaryKey: "proj.gp.summary",
     img: "assets/img/pai/gp.svg", alt: "Gaussian process with its uncertainty band",
     skills: ["gp", "python"],
     detail: { heading: "proj.h.approach", body: "proj.gp.body", cap: "pai.cap.gp" },
   },
   {
-    id: "pai-swag", category: "school", course: "pai", gradeKey: "grade.pass", titleKey: "proj.swag.title", summaryKey: "proj.swag.summary",
+    id: "pai-swag", category: "school", course: "pai", titleKey: "proj.swag.title", summaryKey: "proj.swag.summary",
     img: "assets/img/pai/swag.svg", alt: "Class probabilities against a confidence threshold",
     skills: ["bayes-dl", "pytorch", "python"],
     detail: { heading: "proj.h.approach", body: "proj.swag.body", cap: "proj.swag.cap" },
   },
   {
-    id: "pai-bo", category: "school", course: "pai", gradeKey: "grade.pass", titleKey: "proj.bo.title", summaryKey: "proj.bo.summary",
+    id: "pai-bo", category: "school", course: "pai", titleKey: "proj.bo.title", summaryKey: "proj.bo.summary",
     img: "assets/img/pai/safe-bo.svg", alt: "Objective sampled inside a safe region",
     skills: ["bo", "gp", "python"],
     detail: { body: "proj.bo.body", cap: "proj.bo.cap" },
+  },
+  {
+    id: "pai-diffusion", category: "school", course: "pai", titleKey: "proj.dppo.title", summaryKey: "proj.dppo.summary",
+    img: "assets/img/pai/diffusion.svg", alt: "Routes of a robot around two obstacles to a goal",
+    skills: ["rl", "diffusion", "pytorch", "python"], statusKey: "pdm.wip",
+    detail: { body: "proj.dppo.body", cap: "proj.dppo.cap" },
   },
 
   // ---------- ETH: Robotic Materials ----------
@@ -171,7 +180,7 @@ const portfolioProjects = [
 
   // ---------- ETH: Image Analysis and Computer Vision ----------
   {
-    id: "iacv-compression", category: "school", course: "iacv", gradeKey: "grade.pass", titleKey: "iacv.comp.title", summaryKey: "iacv.comp.summary",
+    id: "iacv-compression", category: "school", course: "iacv", titleKey: "iacv.comp.title", summaryKey: "iacv.comp.summary",
     img: "assets/img/iacv/compression-result.png", alt: "Noisy board, its reconstruction from 20 numbers, and the original",
     skills: ["cv", "python"],
     detail: { heading: "proj.h.approach", body: "iacv.comp.body", cap: "iacv.comp.cap" },
@@ -223,7 +232,7 @@ const portfolioProjects = [
     img: "assets/img/winch/cover.jpg", alt: "Render of the hand-cranked forest winch",
     skills: ["machining"],
   },
-];
+].filter((p) => !p.hidden);
 
 // ---------- Helpers ----------
 
@@ -310,12 +319,8 @@ function buildMiniCard(project, { showContext = false, showYear = false } = {}) 
   img.loading = "lazy";
   media.append(img);
   if (project.statusKey) media.append(el("span", "mini-card-status", t(project.statusKey)));
-  if (project.gradeKey) {
-    media.append(el("span", "mini-card-grade", t(project.gradeKey)));
-  } else if (project.grade) {
+  if (project.grade) {
     media.append(el("span", "mini-card-grade", t("card.grade").replace("{g}", project.grade)));
-  } else if (project.category === "school" && !project.hideGrade) {
-    media.append(el("span", "mini-card-grade is-ungraded", t("card.ungraded")));
   }
 
   const body = el("span", "mini-card-body");
@@ -418,7 +423,7 @@ function buildProjectPage(root) {
     ["fact.school", t(course.schoolKey)],
     course.term && ["fact.term", course.term],
     ["fact.status", t(project.statusKey || "pdm.done")],
-    ["fact.grade", project.gradeKey ? t(project.gradeKey) : project.grade ? project.grade.replace("/", " / ") : t("card.ungraded")],
+    project.grade && ["fact.grade", project.grade.replace("/", " / ")],
   ].filter(Boolean);
   root.querySelector("#project-facts").replaceChildren(
     ...facts.map(([k, v]) => {
@@ -469,7 +474,8 @@ function buildCaseNav(nav) {
 
 function buildSkillPage(page) {
   const id = new URLSearchParams(location.search).get("s");
-  const skill = skillById(id);
+  const found = skillById(id);
+  const skill = found && projectsUsing(found.id).length ? found : null;
   const title = page.querySelector("#skill-title");
   const groupLabel = page.querySelector("#skill-group");
   const lead = page.querySelector("#skill-lead");
@@ -501,8 +507,106 @@ function buildSkillPage(page) {
   buildSkillIndex(page.querySelector("#skill-index"), skill ? skill.id : null);
 }
 
+// ---------- overview.html: every project on one line ----------
+
+function overviewBadges(project) {
+  const cell = el("td", "ov-result");
+  if (project.statusKey) cell.append(el("span", "ov-badge is-wip", t(project.statusKey)));
+  if (project.grade) {
+    cell.append(el("span", "ov-badge is-grade", t("card.grade").replace("{g}", project.grade)));
+  }
+  return cell;
+}
+
+function overviewRow(project) {
+  const row = el("tr", "ov-row");
+
+  // The cover image is only shown on wide screens (see styles.css).
+  const main = el("td", "ov-project");
+  const inner = el("div", "ov-project-inner");
+  const thumb = el("img", "ov-thumb");
+  thumb.src = project.img;
+  thumb.alt = "";
+  thumb.loading = "lazy";
+  const text = el("div", "ov-project-text");
+  const link = el("a", "ov-title", projectTitle(project));
+  link.href = projectHref(project);
+  text.append(link, el("span", "ov-summary", t(project.summaryKey)));
+  inner.append(thumb, text);
+  main.append(inner);
+
+  const skills = el("td", "ov-skills");
+  const list = el("span", "mini-card-tags");
+  project.skills.forEach((id) => {
+    const skill = skillById(id);
+    if (skill) list.append(el("span", "", skillLabel(skill)));
+  });
+  skills.append(list);
+
+  // Personal projects show their year in the last column, school projects their grade.
+  const last = overviewBadges(project);
+  if (project.yearKey) last.prepend(el("span", "ov-year", t(project.yearKey)));
+  row.append(main, skills, last);
+  return row;
+}
+
+function overviewTable(titleKey, lastColKey, bodies) {
+  const section = el("section", "ov-group");
+  section.append(el("h2", "", t(titleKey)));
+  const table = el("table", "ov-table");
+  const head = el("thead");
+  const headRow = el("tr");
+  ["ov.col.project", "ov.col.skills", lastColKey].forEach((k) => {
+    const th = el("th", "", t(k));
+    th.scope = "col";
+    headRow.append(th);
+  });
+  head.append(headRow);
+  table.append(head, ...bodies);
+  section.append(table);
+  return section;
+}
+
+function buildOverview(container) {
+  const personal = portfolioProjects.filter((p) => p.category === "personal");
+  const school = portfolioProjects.filter((p) => p.category === "school");
+
+  const summary = document.querySelector("#overview-summary");
+  if (summary) {
+    summary.textContent = t("ov.summary")
+      .replace("{n}", portfolioProjects.length)
+      .replace("{p}", personal.length)
+      .replace("{s}", school.length);
+  }
+
+  const personalBody = el("tbody");
+  personalBody.append(...personal.map(overviewRow));
+
+  const courseBodies = portfolioCourses
+    .filter((c) => projectsOfCourse(c.id).length)
+    .map((course) => {
+      const body = el("tbody");
+      const headRow = el("tr", "ov-course");
+      const th = el("th");
+      th.colSpan = 3;
+      th.scope = "rowgroup";
+      th.append(el("span", "ov-course-name", t(course.key)), el("span", "ov-course-meta", courseMeta(course)));
+      headRow.append(th);
+      body.append(headRow, ...projectsOfCourse(course.id).map(overviewRow));
+      return body;
+    });
+
+  container.replaceChildren(
+    overviewTable("split.personal", "ov.col.year", [personalBody]),
+    overviewTable("split.school", "ov.col.result", courseBodies)
+  );
+}
+
 // Called by applyLanguage() in main.js, after every language change.
 function renderSkills() {
+  const overview = document.querySelector("#overview");
+  if (overview) buildOverview(overview);
+
   const projectPage = document.querySelector("#project-page");
   if (projectPage) buildProjectPage(projectPage);
 
