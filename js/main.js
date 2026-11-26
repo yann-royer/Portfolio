@@ -168,5 +168,10 @@ if (/personal\.html$/.test(location.pathname) && legacyProjects.includes(legacyH
   location.replace(`${legacyHash}.html`);
 }
 
+// A link can choose the language with ?lang=en (used by the link on the CV);
+// otherwise the last language picked on the site is kept.
+const requested = new URLSearchParams(location.search).get("lang");
 const saved = localStorage.getItem("lang");
-applyLanguage(supportedLangs.includes(saved) ? saved : "en");
+applyLanguage(
+  supportedLangs.includes(requested) ? requested : supportedLangs.includes(saved) ? saved : "en"
+);
