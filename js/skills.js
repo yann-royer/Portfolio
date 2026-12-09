@@ -139,7 +139,7 @@ const portfolioProjects = [
   },
   {
     id: "pdm-multiagent", category: "school", course: "pdm", titleKey: "pdm.ex14", summaryKey: "pdm.ex14.d",
-    img: "assets/img/pdm4ar/multiagent.svg", alt: "Robots collecting goals in a warehouse",
+    img: "assets/img/pdm4ar/multiagent-start.png", alt: "Simulator view with four robots, six goals, two collection zones and obstacles",
     skills: ["multi-agent", "planning", "python"], statusKey: "pdm.wip",
     detail: { body: "proj.multiagent.body", cap: "proj.multiagent.cap", link: PDM_STATEMENT + "14-multiagent_collection.html" },
   },
@@ -187,21 +187,27 @@ const portfolioProjects = [
   },
   {
     id: "iacv-segmentation", category: "school", course: "iacv", titleKey: "iacv.seg.title", summaryKey: "iacv.seg.summary",
-    img: "assets/img/iacv/segmentation.svg", alt: "Image with foreground and background scribbles, and the resulting mask",
-    skills: ["cv", "python"], statusKey: "pdm.wip",
-    detail: { body: "iacv.seg.body", cap: "iacv.seg.cap" },
+    img: "assets/img/iacv/segmentation.png", alt: "Photo of a cat with strokes on the cat and on the background, above the computed mask and the reference mask",
+    skills: ["cv", "python"],
+    detail: { heading: "proj.h.approach", body: "iacv.seg.body", cap: "iacv.seg.cap" },
   },
   {
     id: "iacv-stereo", category: "school", course: "iacv", titleKey: "iacv.stereo.title", summaryKey: "iacv.stereo.summary",
-    img: "assets/img/iacv/stereo.svg", alt: "Two cameras separated by a baseline seeing the same point",
-    skills: ["cv", "python"], statusKey: "pdm.wip",
-    detail: { body: "iacv.stereo.body", cap: "iacv.stereo.cap" },
+    img: "assets/img/iacv/stereo-result.jpg", alt: "Left and right views of a classroom, above the computed and the true distance maps",
+    skills: ["cv", "python"],
+    detail: { heading: "proj.h.approach", body: "iacv.stereo.body", cap: "iacv.stereo.cap" },
   },
   {
     id: "iacv-classification", category: "school", course: "iacv", titleKey: "iacv.cls.title", summaryKey: "iacv.cls.summary",
-    img: "assets/img/iacv/classification.svg", alt: "Image going through convolution layers to six class scores",
+    img: "assets/img/iacv/classification.png", alt: "Photos of a mountain, buildings and a forest going through a convolutional neural network, which names each scene",
     skills: ["cv", "pytorch", "python"], statusKey: "pdm.wip",
     detail: { body: "iacv.cls.body", cap: "iacv.cls.cap" },
+  },
+  {
+    id: "iacv-transfer", category: "school", course: "iacv", titleKey: "iacv.tl.title", summaryKey: "iacv.tl.summary",
+    img: "assets/img/iacv/transfer.svg", alt: "Pre-trained network layers leading to ten outputs, five of them new",
+    skills: ["cv", "pytorch", "python"], statusKey: "pdm.wip",
+    detail: { body: "iacv.tl.body", cap: "iacv.tl.cap" },
   },
 
   // ---------- EPFL ----------
