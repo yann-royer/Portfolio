@@ -3,6 +3,8 @@
   - Cool white sheet, black linework, the blue of the PLA prints as the one colour.
   - Red is reserved for leader lines: every caption points at its photo the same way
     the annotations drawn on the photos do.
+  - Blue means "you can act on this" or "you are here". Nothing else is blue,
+    except the contact block.
   - Project facts are set as a drawing title block.
 */
 
@@ -17,6 +19,11 @@
   --blue-deep: #0b3f96;
   --leader: #d8261c;
   --radius: 3px;
+  --scrim: rgba(21, 24, 28, 0.66);
+  --scrim-strong: rgba(21, 24, 28, 0.76);
+  --text-caption: 0.8125rem; /* 13px, the smallest text on the site */
+  --text-note: 0.9rem;
+  --text-secondary: 0.95rem;
   --wrap: 1120px;
   --header: 64px;
   --sans: "IBM Plex Sans", system-ui, sans-serif;
@@ -42,6 +49,7 @@ body {
   color: var(--ink);
   background: var(--sheet);
   line-height: 1.6;
+  overflow-wrap: break-word;
 }
 
 img {
@@ -62,10 +70,12 @@ h3 {
   letter-spacing: -0.01em;
   line-height: 1.08;
   margin: 0 0 0.5em;
+  text-wrap: balance;
 }
 
 p {
   margin: 0 0 1em;
+  text-wrap: pretty;
 }
 
 p:last-child {
@@ -159,6 +169,12 @@ p:last-child {
   color: var(--paper);
 }
 
+.btn-ghost:active {
+  background: var(--blue-deep);
+  border-color: var(--blue-deep);
+  color: var(--paper);
+}
+
 /* ---------- Header ---------- */
 
 .site-header {
@@ -181,12 +197,6 @@ p:last-child {
 .site-header.is-hidden {
   transform: translate3d(0, -100%, 0);
   pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-header {
-    transition: none;
-  }
 }
 
 .header-inner {
@@ -214,17 +224,20 @@ p:last-child {
   display: flex;
   gap: 0;
   border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .lang-switch button {
-  min-width: 38px;
-  height: 30px;
+  min-width: 40px;
+  min-height: 32px;
+  padding: 0 8px;
   border: 0;
   border-radius: 0;
   background: transparent;
   font-family: var(--narrow);
   font-weight: 500;
-  font-size: 0.85rem;
+  font-size: var(--text-note);
   color: var(--ink);
   cursor: pointer;
 }
@@ -237,9 +250,23 @@ p:last-child {
   background: var(--sheet-alt);
 }
 
+.lang-switch button:active {
+  background: var(--line);
+}
+
 .lang-switch button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
+}
+
+/* The switch clips its children, so the ring is drawn inside the button. */
+.lang-switch button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -4px;
+}
+
+.lang-switch button[aria-pressed="true"]:focus-visible {
+  outline-color: var(--paper);
 }
 
 .nav {
@@ -251,12 +278,16 @@ p:last-child {
   text-decoration: none;
   font-size: 1rem;
   padding: 4px 0;
-  border-bottom: 1.5px solid transparent;
+  border-bottom: 2px solid transparent;
 }
 
 .nav a:hover,
 .nav a:focus-visible {
-  border-bottom-color: var(--leader);
+  border-bottom-color: var(--blue);
+}
+
+.nav a:active {
+  color: var(--blue);
 }
 
 .nav-toggle {
@@ -275,6 +306,15 @@ p:last-child {
   height: 2px;
   margin: 6px auto;
   background: var(--ink);
+  transition: transform 0.15s ease;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-last-child(2) {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
 }
 
 /* ---------- Leader-line captions ----------
@@ -389,7 +429,7 @@ p:last-child {
 .hero-portrait figcaption {
   display: flex;
   flex-direction: column;
-  font-size: 0.92rem;
+  font-size: var(--text-note);
   line-height: 1.4;
   color: var(--muted);
 }
@@ -473,7 +513,7 @@ p:last-child {
   object-fit: cover;
   object-position: center;
   transform: scale(1.04);
-  transition: transform 0.6s ease;
+  transition: transform 0.3s ease;
 }
 
 .split-panel::before {
@@ -481,8 +521,8 @@ p:last-child {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: rgba(21, 24, 28, 0.5);
-  transition: background 0.3s ease;
+  background: var(--scrim);
+  transition: background 0.2s ease;
 }
 
 .split-panel:hover img,
@@ -492,7 +532,17 @@ p:last-child {
 
 .split-panel:hover::before,
 .split-panel:focus-visible::before {
-  background: rgba(21, 24, 28, 0.3);
+  background: var(--scrim-strong);
+}
+
+.split-panel:active::before {
+  background: var(--ink);
+}
+
+.split-panel:hover .split-cta,
+.split-panel:focus-visible .split-cta {
+  border-bottom-width: 3px;
+  padding-bottom: 0;
 }
 
 .split-personal {
@@ -612,7 +662,7 @@ p:last-child {
 
 .project-card-meta {
   order: 2;
-  font-size: 0.92rem;
+  font-size: var(--text-note);
   color: var(--muted);
 }
 
@@ -664,14 +714,14 @@ p:last-child {
   margin-bottom: 32px;
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: var(--text-secondary);
   border-bottom: 1px solid transparent;
 }
 
 .back-link:hover,
 .back-link:focus-visible {
-  color: var(--ink);
-  border-bottom-color: var(--leader);
+  color: var(--blue);
+  border-bottom-color: currentColor;
 }
 
 .case-hero h1 {
@@ -712,7 +762,7 @@ p:last-child {
 .facts dt {
   font-family: var(--narrow);
   font-weight: 500;
-  font-size: 0.74rem;
+  font-size: var(--text-caption);
   letter-spacing: 0.05em; /* anti-slop-ignore: title-block lettering */
   text-transform: uppercase;
   color: var(--muted);
@@ -720,7 +770,7 @@ p:last-child {
 
 .facts dd {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.4;
 }
 
@@ -748,7 +798,7 @@ p:last-child {
   font-weight: 600;
   font-size: 1.7rem;
   line-height: 1.3;
-  color: var(--blue);
+  color: var(--ink);
 }
 
 .case-media {
@@ -777,7 +827,7 @@ p:last-child {
 
 .case-media figcaption,
 .photo figcaption {
-  font-size: 0.95rem;
+  font-size: var(--text-secondary);
   line-height: 1.45;
   color: var(--ink);
 }
@@ -870,6 +920,10 @@ p:last-child {
   background: var(--paper);
 }
 
+.case-nav-link:active {
+  background: var(--sheet-alt);
+}
+
 .case-nav-link.is-prev {
   padding-right: 24px;
 }
@@ -882,7 +936,7 @@ p:last-child {
 }
 
 .case-nav-label {
-  font-size: 0.9rem;
+  font-size: var(--text-note);
   color: var(--muted);
 }
 
@@ -905,7 +959,7 @@ p:last-child {
 
 .credit {
   margin-top: 8px;
-  font-size: 0.82rem;
+  font-size: var(--text-caption);
   color: var(--muted);
 }
 
@@ -952,7 +1006,7 @@ p:last-child {
 
 .video-source {
   margin-top: 10px;
-  font-size: 0.9rem;
+  font-size: var(--text-note);
   color: var(--muted);
 }
 
@@ -979,7 +1033,7 @@ p:last-child {
 .affiliations-title {
   flex: none;
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--text-secondary);
   font-weight: 500;
   color: var(--muted);
 }
@@ -1087,7 +1141,7 @@ p:last-child {
 
 .skill-count {
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: var(--text-note);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1103,7 +1157,7 @@ p:last-child {
 }
 
 .skill-group a[aria-current="page"] {
-  box-shadow: inset 3px 0 0 var(--leader);
+  box-shadow: inset 3px 0 0 var(--blue);
   padding-left: 12px;
 }
 
@@ -1201,7 +1255,7 @@ p:last-child {
 }
 
 .course-block .course-meta {
-  font-size: 0.85rem;
+  font-size: var(--text-note);
   line-height: 1.35;
 }
 
@@ -1249,7 +1303,7 @@ p:last-child {
   top: 8px;
   left: 8px;
   padding: 1px 7px;
-  font-size: 0.74rem;
+  font-size: var(--text-caption);
   font-weight: 500;
   color: var(--ink);
   background: var(--paper);
@@ -1262,7 +1316,7 @@ p:last-child {
   top: 8px;
   right: 8px;
   padding: 1px 7px;
-  font-size: 0.74rem;
+  font-size: var(--text-caption);
   font-weight: 600;
   color: var(--paper);
   background: var(--ink);
@@ -1278,7 +1332,7 @@ p:last-child {
 }
 
 .mini-card-context {
-  font-size: 0.78rem;
+  font-size: var(--text-caption);
   color: var(--muted);
   line-height: 1.3;
 }
@@ -1298,7 +1352,7 @@ p:last-child {
 .mini-card-tags {
   display: flex;
   flex-wrap: wrap;
-  font-size: 0.78rem;
+  font-size: var(--text-caption);
   line-height: 1.45;
   color: var(--muted);
 }
@@ -1308,6 +1362,16 @@ p:last-child {
   content: "/";
   margin: 0 0.45em;
   color: var(--line);
+}
+
+.mini-card:active {
+  border-color: var(--blue);
+  background: var(--sheet-alt);
+}
+
+.mini-card:active .mini-card-media img,
+.shot:active img {
+  filter: brightness(0.84);
 }
 
 /* skills.html: same cards, in a plain grid. */
@@ -1385,16 +1449,9 @@ p:last-child {
 
   .mini-card-body { padding: 8px 9px 10px; }
 
-  .mini-card-title { font-size: 0.98rem; }
+  .mini-card-title { font-size: 1rem; }
 
-  .mini-card-tags { font-size: 0.72rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mini-card,
-  .mini-card-media img {
-    transition: none;
-  }
+  .mini-card-tags { font-size: var(--text-caption); }
 }
 
 .course-meta {
@@ -1448,12 +1505,12 @@ p:last-child {
 
 .exercise-text {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--text-secondary);
   line-height: 1.45;
 }
 
 .exercise-status {
-  font-size: 0.85rem;
+  font-size: var(--text-note);
   font-weight: 500;
   white-space: nowrap;
   padding: 2px 8px;
@@ -1519,7 +1576,7 @@ p:last-child {
 
 .about-card li {
   padding: 10px 16px;
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.4;
 }
 
@@ -1606,7 +1663,7 @@ p:last-child {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 0.92rem;
+  font-size: var(--text-note);
   color: var(--muted);
 }
 
@@ -1614,7 +1671,7 @@ p:last-child {
 
 .lightbox {
   border: 0;
-  padding: 52px 16px 20px;
+  padding: 60px 16px 20px;
   max-width: min(1100px, 94vw);
   background: transparent;
 }
@@ -1637,7 +1694,7 @@ p:last-child {
 .lightbox-caption {
   color: #fff;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: var(--text-secondary);
   margin: 12px 8px 0;
 }
 
@@ -1645,10 +1702,10 @@ p:last-child {
   position: absolute;
   right: 8px;
   top: 8px;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1.5px solid #fff;
-  border-radius: 0;
+  border-radius: var(--radius);
   background: transparent;
   color: #fff;
   font-size: 26px;
@@ -1676,7 +1733,7 @@ p:last-child {
   .hero-grid,
   .about-grid,
   .case-hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .skill-index {
@@ -1745,14 +1802,20 @@ p:last-child {
     background: var(--sheet);
     border-bottom: 1.5px solid var(--ink);
     flex-direction: column;
-    padding: 8px 20px 20px;
-    gap: 4px;
+    padding: 4px 20px 16px;
+    gap: 0;
     z-index: 30;
   }
 
   .nav a {
-    padding: 10px 0;
-    width: fit-content;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav a[aria-current] {
+    font-weight: 600;
   }
 
   .nav.is-open {
@@ -1799,7 +1862,7 @@ p:last-child {
   }
 
   .skill-index {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   #competences {
@@ -1815,27 +1878,14 @@ p:last-child {
   }
 
   .facts {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .btn,
-  .shot img,
-  .project-card img,
-  .split-panel img,
-  .split-panel::before {
-    transition: none;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 /* ---------- overview.html: every project on one line, set as a parts list ---------- */
 
-.nav a[aria-current="page"] {
+/* "page" on the page itself, "true" on the pages of that section. */
+.nav a[aria-current] {
   border-bottom-color: var(--ink);
 }
 
@@ -1863,7 +1913,7 @@ p:last-child {
   text-align: left;
   font-family: var(--narrow);
   font-weight: 600;
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1895,7 +1945,7 @@ p:last-child {
 }
 
 .ov-course-meta {
-  font-size: 0.82rem;
+  font-size: var(--text-caption);
   font-weight: 400;
   color: var(--muted);
   white-space: nowrap;
@@ -1917,6 +1967,10 @@ p:last-child {
 
 .ov-row:hover {
   background: var(--sheet);
+}
+
+.ov-row:active {
+  background: var(--sheet-alt);
 }
 
 .ov-project-text > * {
@@ -1955,7 +2009,7 @@ p:last-child {
 
 .ov-year {
   display: block;
-  font-size: 0.88rem;
+  font-size: var(--text-note);
   line-height: 1.5;
   margin-bottom: 4px;
 }
@@ -1989,14 +2043,14 @@ p:last-child {
 }
 
 .ov-summary {
-  font-size: 0.9rem;
+  font-size: var(--text-note);
   line-height: 1.45;
   color: var(--muted);
   max-width: 62ch;
 }
 
 .ov-skills .mini-card-tags {
-  font-size: 0.84rem;
+  font-size: var(--text-note);
   color: var(--ink);
 }
 
@@ -2012,7 +2066,7 @@ p:last-child {
   display: inline-block;
   padding: 1px 7px;
   margin: 0 6px 4px 0;
-  font-size: 0.78rem;
+  font-size: var(--text-caption);
   font-weight: 500;
   line-height: 1.5;
   white-space: nowrap;
@@ -2071,4 +2125,142 @@ p:last-child {
   .ov-row .ov-project { padding-top: 12px; }
   .ov-row .ov-skills { padding-top: 6px; }
   .ov-row .ov-result { padding: 6px 14px 10px; }
+}
+
+/* ---------- Narrow screens: long words, badges, enlarged text ---------- */
+
+@media (max-width: 640px) {
+  /* Only long words are split (mostly German compounds). */
+  h1,
+  h2,
+  h3,
+  .mini-card-title,
+  .mini-card-tags {
+    hyphens: auto;
+    hyphenate-limit-chars: 14 5 5;
+  }
+
+  .mini-card-status {
+    left: 6px;
+    max-width: calc(100% - 12px);
+    padding: 1px 5px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .ov-badge {
+    white-space: normal;
+  }
+
+  .skill-name,
+  .facts,
+  .ov-table {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* In em, so this applies when the reader enlarges the browser's text, not on ordinary phones. */
+@media (max-width: 17em) {
+  :root {
+    --header: 8rem;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 4px 16px;
+  }
+
+  .course-grid,
+  .mini-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-block.span-1,
+  .course-block.span-2,
+  .course-block.span-3,
+  .course-block.span-4 {
+    grid-column: 1 / -1;
+  }
+
+  .course-block.has-rule::before {
+    display: none;
+  }
+}
+
+/* ---------- System settings: touch, contrast, motion ---------- */
+
+/* Fingers need more room than a mouse pointer. */
+@media (pointer: coarse) {
+  .lang-switch button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .back-link,
+  .footer-inner a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .back-link {
+    margin-bottom: 16px;
+  }
+
+  .footer-inner {
+    align-items: center;
+  }
+
+  .logo,
+  .logo-row a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .tag-links a {
+    display: inline-block;
+    padding: 5px 0;
+  }
+
+  .skill-group a {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --sheet: #ffffff;
+    --muted: #2f353c;
+    --line: #6b737d;
+    --blue: #0b3f96;
+    --blue-deep: #072c6b;
+    --leader: #a81a11;
+    --scrim: rgba(21, 24, 28, 0.82);
+    --scrim-strong: rgba(21, 24, 28, 0.9);
+  }
+
+  .contact-links a {
+    border-bottom-color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .split-panel img,
+  .split-panel:hover img,
+  .split-panel:focus-visible img {
+    transform: none;
+  }
 }

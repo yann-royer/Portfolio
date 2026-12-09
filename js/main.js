@@ -105,16 +105,26 @@ function initAutoHeader() {
 initAutoHeader();
 
 if (toggle && nav) {
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
+  const setMenu = (open) => {
+    nav.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-  });
+  };
+  const menuOpen = () => nav.classList.contains("is-open");
+
+  toggle.addEventListener("click", () => setMenu(!menuOpen()));
 
   nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-    });
+    link.addEventListener("click", () => setMenu(false));
+  });
+
+  // Ways out other than the button: Escape, or a click outside the header.
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menuOpen()) return;
+    setMenu(false);
+    toggle.focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (menuOpen() && !header.contains(event.target)) setMenu(false);
   });
 }
 
