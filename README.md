@@ -48,7 +48,7 @@ Portfolio/
 ├── vacuum-robot.html   Projet d'école : robot aspirateur en assembleur AVR (Microcontrôleurs)
 ├── forest-winch.html   Projet d'école : treuil de forêt (Construction mécanique II)
 ├── fpga-alarm-clock.html Projet d'école : réveil sur FPGA (Systèmes logiques)
-├── robotic-materials.html Projet d'école : coloscope robotique souple (Robotic Materials, ETH), en cours
+├── robotic-materials.html Projet d'école : coloscope robotique souple (Robotic Materials, ETH)
 ├── project.html        Page de détail générique des petits projets d'école (?p=<id>), remplie par skills.js
 ├── skills.html         Une compétence et tous les projets qui l'utilisent (?s=<id>)
 ├── css/
@@ -67,7 +67,7 @@ Portfolio/
 │   │   ├── creasoft/     (pas encore utilisé)
 │   │   ├── logos/        ETH (ethz.ch), EPFL, ETH Robotics Club (ethrobotics.ch), EPFL Racing Team (epflracingteam.ch)
 │   │   └── profile.jpg   Portrait de la page d'accueil
-│   └── video/          rc-car.mp4, alarm.mp4
+│   └── video/          rc-car.mp4, alarm.mp4, colonoscope.mp4
 └── layouts/            Maquettes de référence (pas chargées par le site)
 ```
 

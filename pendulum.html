@@ -2,12 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Yann Royer — Inverted Pendulum</title>
+    <title>Yann Royer — Inverted Pendulum: simulation</title>
     <meta
       name="description"
-      content="A rotary inverted pendulum. A policy trained with reinforcement learning in simulation should keep it upright, then do the same on the real pendulum."
+      content="A rotary inverted pendulum in simulation. A policy trained with reinforcement learning swings it up and keeps it upright."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=47" />
+    <link rel="stylesheet" href="css/styles.css?v=49" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230f55c6' width='100' height='100' rx='6'/><text x='50' y='64' text-anchor='middle' font-size='46' font-weight='700' font-family='Arial Narrow, Arial, sans-serif' fill='%23ffffff'>YR</text></svg>" />
   </head>
   <body data-title-key="meta.title.pend" data-desc-key="pend.summary">
@@ -51,55 +50,66 @@
         <header class="case-hero wrap">
           <div class="case-hero-copy">
             <a class="back-link" href="personal.html" data-i18n="case.back">← All personal projects</a>
-            <h1 data-i18n="pend.title">Inverted Pendulum</h1>
-            <p class="lead" data-i18n="pend.summary">A rotary inverted pendulum. A policy trained with reinforcement learning in simulation should keep it upright, then do the same on the real pendulum.</p>
+            <h1 data-i18n="pend.title">Inverted Pendulum: simulation</h1>
+            <p class="lead" data-i18n="pend.summary">A rotary inverted pendulum in simulation. A policy trained with reinforcement learning swings it up and keeps it upright.</p>
             <ul class="tag-list" aria-label="Tools">
               <li>Python</li>
+              <li>PyTorch</li>
               <li>MuJoCo</li>
               <li>Gymnasium</li>
-              <li>ROS 2</li>
             </ul>
             <dl class="facts">
               <div>
                 <dt data-i18n="fact.year">Year</dt>
-                <dd data-i18n="pend.year">Since October 2026</dd>
-              </div>
-              <div>
-                <dt data-i18n="fact.status">Status</dt>
-                <dd data-i18n="pend.status">RL in development</dd>
+                <dd data-i18n="pend.year">October–December 2026</dd>
               </div>
               <div>
                 <dt data-i18n="fact.tools">Tools</dt>
-                <dd>Python · MuJoCo · Gymnasium · ROS 2</dd>
+                <dd>Python · PyTorch · MuJoCo · Gymnasium</dd>
               </div>
             </dl>
           </div>
-          <figure class="case-media">
-            <img src="assets/img/pendulum/single.jpg" alt="Simulated Furuta pendulum in MuJoCo: motor-driven arm and free pendulum" />
-            <figcaption data-i18n="pend.cap.single">Single pendulum in MuJoCo</figcaption>
+          <figure class="case-media case-media-video is-landscape">
+            <video controls muted playsinline preload="metadata" width="640" height="480">
+              <source src="assets/video/pendulum.mp4" type="video/mp4" />
+            </video>
+            <figcaption data-i18n="pend.cap.video">The trained policy in simulation: swing-up, then balance</figcaption>
           </figure>
         </header>
 
         <div class="case-body wrap-narrow">
           <section class="case-section">
             <h2 data-i18n="pend.h.goal">The goal</h2>
-            <p data-i18n="pend.goal">It is a Furuta pendulum: a motor turns a horizontal arm, and a pendulum swings freely at the end of the arm. Only the arm has a motor. The pendulum has to be swung up from the bottom, then kept upright. I want to do this with a policy trained by reinforcement learning, without tuning a controller by hand.</p>
+            <p data-i18n="pend.goal">It is a Furuta pendulum: a motor turns a horizontal arm, and a pendulum swings freely at the end of the arm. Only the arm has a motor. The pendulum has to be swung up from the bottom, then kept upright. I wanted to do this with a policy trained by reinforcement learning, without tuning a controller by hand.</p>
           </section>
           <section class="case-section">
-            <h2 data-i18n="pend.h.now">Where it stands</h2>
-            <p data-i18n="pend.now">The pendulum is modelled in MuJoCo and set up as a Gymnasium environment, with two tasks: balancing and swing-up. A ROS 2 layer runs a policy on the simulation, so the same code can later drive the real pendulum. Next step: writing the reinforcement learning algorithm.</p>
+            <h2 data-i18n="pend.h.train">Training</h2>
+            <p data-i18n="pend.train">The pendulum is modelled in MuJoCo and set up as a Gymnasium environment, with two tasks: balancing and swing-up. I started with REINFORCE on balancing, then moved to PPO, in PyTorch. The policy is a small neural network. Fifty times per second, it reads the angles and speeds of the arm and the pendulum and chooses the motor torque.</p>
           </section>
           <section class="case-section">
-            <h2 data-i18n="pend.h.plan">Next steps</h2>
-            <p data-i18n="pend.plan">The goal is to finish the pendulum before summer 2027: build it and get the policy trained in simulation to work on it (sim-to-real).</p>
+            <h2 data-i18n="pend.h.result">Result</h2>
+            <p data-i18n="pend.result">The same policy swings the pendulum up and holds it there. Over 50 simulated trials of 10 seconds, it ended upright every time. In most of them the swing-up takes about one second. The next part of the project is to do the same on a real pendulum.</p>
+          </section>
+        </div>
+
+        <div class="case-photos wrap">
+          <section class="photo-group">
+            <div class="photo-grid photo-grid-single">
+              <figure class="photo">
+                <button type="button" class="shot" data-full="assets/img/pendulum/swing-up.svg" data-caption-key="pend.cap.swing" data-caption="One simulated trial. Top: angle of the pendulum, 180° hanging down and 0° upright. Bottom: motor torque chosen by the policy." aria-label="Two curves over four seconds: the pendulum angle goes from 180° to 0° and stays there, and the motor torque settles near zero">
+                  <img src="assets/img/pendulum/swing-up.svg" alt="Two curves over four seconds: the pendulum angle goes from 180° to 0° and stays there, and the motor torque settles near zero" loading="lazy" />
+                </button>
+                <figcaption data-i18n="pend.cap.swing">One simulated trial. Top: angle of the pendulum, 180° hanging down and 0° upright. Bottom: motor torque chosen by the policy.</figcaption>
+              </figure>
+            </div>
           </section>
         </div>
 
         <nav class="case-nav wrap" aria-label="Projects">
           <span></span>
-          <a class="case-nav-link is-next" href="creasoft.html">
+          <a class="case-nav-link is-next" href="pendulum-real.html">
             <span class="case-nav-label" data-i18n="case.next">Next project</span>
-            <span class="case-nav-name">CREASoft</span>
+            <span class="case-nav-name" data-i18n="pendreal.title">Inverted Pendulum: sim‑to‑real</span>
           </a>
         </nav>
       </article>
@@ -118,7 +128,7 @@
       <p class="lightbox-caption"></p>
     </dialog>
 
-    <script src="js/i18n.js?v=63"></script>
+    <script src="js/i18n.js?v=68"></script>
     <script src="js/main.js?v=28"></script>
   </body>
 </html>

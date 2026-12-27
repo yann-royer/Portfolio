@@ -67,7 +67,13 @@ const portfolioProjects = [
     id: "pendulum", category: "personal", href: "pendulum.html", titleKey: "pend.title",
     img: "assets/img/pendulum/single.jpg", alt: "Simulated Furuta pendulum in MuJoCo",
     yearKey: "pend.year", summaryKey: "pend.summary",
-    skills: ["rl", "ros2"], statusKey: "pdm.wip", hidden: true,
+    skills: ["rl", "pytorch", "python"],
+  },
+  {
+    id: "pendulum-real", category: "personal", href: "pendulum-real.html", titleKey: "pendreal.title",
+    img: "assets/img/pendulum/sim-to-real.svg", alt: "Drawing of a simulated pendulum, a neural network and an arrow to a real pendulum",
+    yearKey: "pendreal.target", summaryKey: "pendreal.summary",
+    skills: ["rl", "ros2"], statusKey: "pdm.wip",
   },
   {
     id: "creasoft", category: "personal", href: "creasoft.html", title: "CREASoft",
@@ -166,16 +172,16 @@ const portfolioProjects = [
   {
     id: "pai-diffusion", category: "school", course: "pai", titleKey: "proj.dppo.title", summaryKey: "proj.dppo.summary",
     img: "assets/img/pai/diffusion.svg", alt: "Routes of a robot around two obstacles to a goal",
-    skills: ["rl", "diffusion", "pytorch", "python"], statusKey: "pdm.wip",
+    skills: ["rl", "diffusion", "pytorch", "python"],
     detail: { body: "proj.dppo.body", cap: "proj.dppo.cap" },
   },
 
   // ---------- ETH: Robotic Materials ----------
   {
-    id: "robotic-materials", category: "school", course: "rm", href: "robotic-materials.html",
+    id: "robotic-materials", category: "school", grade: "6/6", course: "rm", href: "robotic-materials.html",
     titleKey: "rm.title", summaryKey: "rm.summary",
-    img: "assets/img/robotic-materials/phantom-cover.png", alt: "Render of the colon phantom used in the competition",
-    skills: ["soft-robotics"], statusKey: "pdm.wip",
+    img: "assets/img/robotic-materials/robot.jpg", alt: "Soft robot with a silicone tail, a sensor around the tip and a thread loop",
+    skills: ["soft-robotics", "arduino"],
   },
 
   // ---------- ETH: Image Analysis and Computer Vision ----------
@@ -200,13 +206,13 @@ const portfolioProjects = [
   {
     id: "iacv-classification", category: "school", course: "iacv", titleKey: "iacv.cls.title", summaryKey: "iacv.cls.summary",
     img: "assets/img/iacv/classification.png", alt: "Photos of a mountain, buildings and a forest going through a convolutional neural network, which names each scene",
-    skills: ["cv", "pytorch", "python"], statusKey: "pdm.wip",
-    detail: { body: "iacv.cls.body", cap: "iacv.cls.cap" },
+    skills: ["cv", "pytorch", "python"],
+    detail: { heading: "proj.h.approach", body: "iacv.cls.body", cap: "iacv.cls.cap" },
   },
   {
     id: "iacv-transfer", category: "school", course: "iacv", titleKey: "iacv.tl.title", summaryKey: "iacv.tl.summary",
-    img: "assets/img/iacv/transfer.svg", alt: "Pre-trained network layers leading to ten outputs, five of them new",
-    skills: ["cv", "pytorch", "python"], statusKey: "pdm.wip",
+    img: "assets/img/iacv/transfer-samples.png", alt: "Eighteen very small photos of animals and vehicles, each with its class name",
+    skills: ["cv", "pytorch", "python"],
     detail: { body: "iacv.tl.body", cap: "iacv.tl.cap" },
   },
 

@@ -825,6 +825,18 @@ p:last-child {
   background: var(--ink);
 }
 
+/* Landscape video (in a photo group or a page header): full width, no black bars. */
+.photo-grid .case-media-video,
+.case-media-video.is-landscape {
+  width: 100%;
+}
+
+.photo-grid .case-media-video video,
+.case-media-video.is-landscape video {
+  width: 100%;
+  height: auto;
+}
+
 .case-media figcaption,
 .photo figcaption {
   font-size: var(--text-secondary);
