@@ -862,6 +862,11 @@ p:last-child {
   line-height: 1.65;
 }
 
+/* Video or chart inside the text of a project page. */
+.case-section .case-figure {
+  margin-top: 28px;
+}
+
 .case-embed {
   margin: 0;
 }

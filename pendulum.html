@@ -6,7 +6,7 @@
     <title>Yann Royer — Inverted Pendulum: simulation</title>
     <meta
       name="description"
-      content="A rotary inverted pendulum in simulation. A policy trained with reinforcement learning swings it up and keeps it upright."
+      content="Swing-up and balance of a simulated Furuta pendulum with reinforcement learning, first on an ideal model, then with noisy encoders, motor delay and an extended Kalman filter."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=49" />
+    <link rel="stylesheet" href="css/styles.css?v=51" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230f55c6' width='100' height='100' rx='6'/><text x='50' y='64' text-anchor='middle' font-size='46' font-weight='700' font-family='Arial Narrow, Arial, sans-serif' fill='%23ffffff'>YR</text></svg>" />
   </head>
   <body data-title-key="meta.title.pend" data-desc-key="pend.summary">
@@ -51,10 +51,12 @@
           <div class="case-hero-copy">
             <a class="back-link" href="personal.html" data-i18n="case.back">← All personal projects</a>
             <h1 data-i18n="pend.title">Inverted Pendulum: simulation</h1>
-            <p class="lead" data-i18n="pend.summary">A rotary inverted pendulum in simulation. A policy trained with reinforcement learning swings it up and keeps it upright.</p>
+            <p class="lead" data-i18n="pend.summary">Swing-up and balance of a simulated Furuta pendulum with reinforcement learning, first on an ideal model, then with noisy encoders, motor delay and an extended Kalman filter.</p>
             <ul class="tag-list" aria-label="Tools">
-              <li>Python</li>
-              <li>PyTorch</li>
+              <li>RL</li>
+              <li>REINFORCE</li>
+              <li>PPO</li>
+              <li>EKF</li>
               <li>MuJoCo</li>
               <li>Gymnasium</li>
             </ul>
@@ -65,7 +67,7 @@
               </div>
               <div>
                 <dt data-i18n="fact.tools">Tools</dt>
-                <dd>Python · PyTorch · MuJoCo · Gymnasium</dd>
+                <dd>RL · REINFORCE · PPO · EKF · MuJoCo · Gymnasium</dd>
               </div>
             </dl>
           </div>
@@ -73,35 +75,55 @@
             <video controls muted playsinline preload="metadata" width="640" height="480">
               <source src="assets/video/pendulum.mp4" type="video/mp4" />
             </video>
-            <figcaption data-i18n="pend.cap.video">The trained policy in simulation: swing-up, then balance</figcaption>
+            <figcaption data-i18n="pend.cap.video">PPO policy on the ideal model</figcaption>
           </figure>
         </header>
 
         <div class="case-body wrap-narrow">
           <section class="case-section">
             <h2 data-i18n="pend.h.goal">The goal</h2>
-            <p data-i18n="pend.goal">It is a Furuta pendulum: a motor turns a horizontal arm, and a pendulum swings freely at the end of the arm. Only the arm has a motor. The pendulum has to be swung up from the bottom, then kept upright. I wanted to do this with a policy trained by reinforcement learning, without tuning a controller by hand.</p>
+            <p data-i18n="pend.goal">Swing up and balance a Furuta pendulum (motorised arm, free pendulum) with a policy learned by RL, without a hand-tuned controller.</p>
           </section>
           <section class="case-section">
-            <h2 data-i18n="pend.h.train">Training</h2>
-            <p data-i18n="pend.train">The pendulum is modelled in MuJoCo and set up as a Gymnasium environment, with two tasks: balancing and swing-up. I started with REINFORCE on balancing, then moved to PPO, in PyTorch. The policy is a small neural network. Fifty times per second, it reads the angles and speeds of the arm and the pendulum and chooses the motor torque.</p>
+            <h2 data-i18n="pend.h.perfect">1. Ideal model</h2>
+            <p data-i18n="pend.perfect">The MuJoCo model and the Gymnasium environment have been made with exact measurements and no motor delay. I made the REINFORCE and PPO implementations in PyTorch: REINFORCE for balancing, then PPO for balancing and swing-up. The policy is an MLP with two layers of 64 units and outputs a continuous torque at 50 Hz.</p>
+            <p data-i18n="pend.perfect2">Each policy is tested on 100 episodes of 10 s. An episode is a success if the pendulum spends more than 8.5 s within 0.2 rad of the vertical. On the ideal model: 100/100.</p>
           </section>
           <section class="case-section">
-            <h2 data-i18n="pend.h.result">Result</h2>
-            <p data-i18n="pend.result">The same policy swings the pendulum up and holds it there. Over 50 simulated trials of 10 seconds, it ended upright every time. In most of them the swing-up takes about one second. The next part of the project is to do the same on a real pendulum.</p>
+            <h2 data-i18n="pend.h.realistic">2. Realistic model</h2>
+            <p data-i18n="pend.realistic">A second environment has been made with a 20 ms motor delay, dry friction on the arm, noisy 12-bit encoders, and masses, friction and motor gain randomised by ±10 % at each episode. These values are assumed, not measured. The encoders only give angles, so the velocities come from finite differences. The policy from step 1 drops to 45/100.</p>
+            <figure class="case-media case-media-video is-landscape case-figure">
+              <video controls muted playsinline preload="metadata" width="640" height="480">
+                <source src="assets/video/pendulum-realistic.mp4" type="video/mp4" />
+              </video>
+              <figcaption data-i18n="pend.cap.realistic">Policy from step 1 on the realistic model, with finite differences</figcaption>
+            </figure>
           </section>
-        </div>
-
-        <div class="case-photos wrap">
-          <section class="photo-group">
-            <div class="photo-grid photo-grid-single">
-              <figure class="photo">
-                <button type="button" class="shot" data-full="assets/img/pendulum/swing-up.svg" data-caption-key="pend.cap.swing" data-caption="One simulated trial. Top: angle of the pendulum, 180° hanging down and 0° upright. Bottom: motor torque chosen by the policy." aria-label="Two curves over four seconds: the pendulum angle goes from 180° to 0° and stays there, and the motor torque settles near zero">
-                  <img src="assets/img/pendulum/swing-up.svg" alt="Two curves over four seconds: the pendulum angle goes from 180° to 0° and stays there, and the motor torque settles near zero" loading="lazy" />
-                </button>
-                <figcaption data-i18n="pend.cap.swing">One simulated trial. Top: angle of the pendulum, 180° hanging down and 0° upright. Bottom: motor torque chosen by the policy.</figcaption>
-              </figure>
-            </div>
+          <section class="case-section">
+            <h2 data-i18n="pend.h.retrain">3. Training on the realistic model</h2>
+            <p data-i18n="pend.retrain">I trained a new PPO policy in this environment, with the true state as observation: 99/100. With finite differences, the same policy drops to 70/100, because they amplify the encoder noise.</p>
+            <figure class="case-media case-media-video is-landscape case-figure">
+              <video controls muted playsinline preload="metadata" width="960" height="720">
+                <source src="assets/video/pendulum-truth.mp4" type="video/mp4" />
+              </video>
+              <figcaption data-i18n="pend.cap.truth">New policy on the realistic model, with the true state</figcaption>
+            </figure>
+          </section>
+          <section class="case-section">
+            <h2 data-i18n="pend.h.ekf">4. Extended Kalman filter</h2>
+            <p data-i18n="pend.ekf">I implemented an EKF to estimate the velocities. It predicts with the nominal MuJoCo model, including the motor delay, and corrects with the encoder angles. Without retraining, the policy is back to 99/100. The pendulum is upright for 8.9 s on average, as with the true state, against 7.2 s with finite differences.</p>
+            <figure class="case-media case-media-video is-landscape case-figure">
+              <video controls muted playsinline preload="metadata" width="1280" height="640">
+                <source src="assets/video/pendulum-kalman.mp4" type="video/mp4" />
+              </video>
+              <figcaption data-i18n="pend.cap.kalman">Same episode, one of the 30 that fail with finite differences. Left: finite differences. Right: EKF.</figcaption>
+            </figure>
+            <figure class="photo case-figure">
+              <button type="button" class="shot" data-full="assets/img/pendulum/kalman-time-upright.png" data-caption-key="pend.cap.trials" data-caption="Time upright in each of the 100 episodes, sorted. The exact state and EKF curves overlap." aria-label="Three curves over 100 trials: about 9 seconds upright in nearly every trial with exact speeds and with the Kalman filter, but much less in about 30 trials with speeds computed from the angles">
+                <img src="assets/img/pendulum/kalman-time-upright.png" width="2000" height="1160" alt="Three curves over 100 trials: about 9 seconds upright in nearly every trial with exact speeds and with the Kalman filter, but much less in about 30 trials with speeds computed from the angles" loading="lazy" />
+              </button>
+              <figcaption data-i18n="pend.cap.trials">Time upright in each of the 100 episodes, sorted. The exact state and EKF curves overlap.</figcaption>
+            </figure>
           </section>
         </div>
 
@@ -128,7 +150,7 @@
       <p class="lightbox-caption"></p>
     </dialog>
 
-    <script src="js/i18n.js?v=68"></script>
+    <script src="js/i18n.js?v=72"></script>
     <script src="js/main.js?v=28"></script>
   </body>
 </html>

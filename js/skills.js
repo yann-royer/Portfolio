@@ -39,6 +39,7 @@ const portfolioSkills = [
   { id: "bo", group: "ai", key: "skillname.bo" },
   { id: "rl", group: "ai", key: "skillname.rl" },
   { id: "diffusion", group: "ai", key: "skillname.diffusion" },
+  { id: "ekf", group: "ai", key: "skillname.ekf" },
 ];
 
 // School courses, in the order they appear on school.html (most recent first).
@@ -67,13 +68,13 @@ const portfolioProjects = [
     id: "pendulum", category: "personal", href: "pendulum.html", titleKey: "pend.title",
     img: "assets/img/pendulum/single.jpg", alt: "Simulated Furuta pendulum in MuJoCo",
     yearKey: "pend.year", summaryKey: "pend.summary",
-    skills: ["rl", "pytorch", "python"],
+    skills: ["rl", "ekf"], algos: ["REINFORCE", "PPO"],
   },
   {
     id: "pendulum-real", category: "personal", href: "pendulum-real.html", titleKey: "pendreal.title",
     img: "assets/img/pendulum/sim-to-real.svg", alt: "Drawing of a simulated pendulum, a neural network and an arrow to a real pendulum",
     yearKey: "pendreal.target", summaryKey: "pendreal.summary",
-    skills: ["rl", "ros2"], statusKey: "pdm.wip",
+    skills: ["rl", "ekf", "ros2"], algos: ["PPO"], statusKey: "pdm.wip",
   },
   {
     id: "creasoft", category: "personal", href: "creasoft.html", title: "CREASoft",
@@ -110,43 +111,43 @@ const portfolioProjects = [
   {
     id: "pdm-graph", category: "school", course: "pdm", titleKey: "pdm.ex02", summaryKey: "pdm.ex02.d",
     img: "assets/img/pdm4ar/graph-result.png", alt: "Path found by my breadth-first search on a test grid",
-    skills: ["graph-search", "python"],
+    skills: ["graph-search"], algos: ["BFS", "DFS", "IDDFS"],
     detail: { body: "proj.graph.body", cap: "proj.graph.cap", link: PDM_STATEMENT + "02-graphsearch.html" },
   },
   {
     id: "pdm-informed", category: "school", course: "pdm", titleKey: "pdm.ex03", summaryKey: "pdm.ex03.d",
     img: "assets/img/pdm4ar/astar-result.jpg", alt: "Path found by my A* on the New York road map test case",
-    skills: ["graph-search", "python"],
+    skills: ["graph-search"], algos: ["UCS", "A*"],
     detail: { body: "proj.informed.body", cap: "proj.informed.cap", link: PDM_STATEMENT + "03-informedgraphsearch.html" },
   },
   {
     id: "pdm-dp", category: "school", course: "pdm", titleKey: "pdm.ex04", summaryKey: "pdm.ex04.d",
     img: "assets/img/pdm4ar/mdp-result.png", alt: "Policy computed by my value iteration on a test grid world",
-    skills: ["mdp", "python"],
+    skills: ["mdp"], algos: ["algoname.vi", "algoname.pi"],
     detail: { body: "proj.dp.body", cap: "proj.dp.cap", link: PDM_STATEMENT + "04-dynamicprogramming.html" },
   },
   {
     id: "pdm-dubins", category: "school", course: "pdm", titleKey: "pdm.ex05", summaryKey: "pdm.ex05.d",
     img: "assets/img/pdm4ar/dubins-result.png", alt: "Dubins path computed by my code: left turn, straight, left turn",
-    skills: ["planning", "python"],
+    skills: ["planning"], algos: ["Dubins"],
     detail: { body: "proj.dubins.body", cap: "proj.dubins.cap", link: PDM_STATEMENT + "05-dubinspath.html" },
   },
   {
     id: "pdm-collision", category: "school", course: "pdm", titleKey: "pdm.ex06", summaryKey: "pdm.ex06.d",
     img: "assets/img/pdm4ar/collision-result.png", alt: "Path and obstacles from my collision-checking tests",
-    skills: ["planning", "python"],
+    skills: ["planning"], algos: ["PRM", "RRT*", "R-tree"],
     detail: { body: "proj.collision.body", cap: "proj.collision.cap", link: PDM_STATEMENT + "06-collisionchecking.html" },
   },
   {
     id: "pdm-spaceship", category: "school", course: "pdm", titleKey: "pdm.ex13", summaryKey: "pdm.ex13.d",
     img: "assets/img/pdm4ar/spaceship-result.png", alt: "Spaceship trajectory flown by our planner into the dock, between planets and asteroid tracks",
-    skills: ["trajopt", "planning", "python"],
+    skills: ["trajopt", "planning"], algos: ["SCvx", "LQR"],
     detail: { body: "proj.spaceship.body", cap: "proj.spaceship.cap", link: PDM_STATEMENT + "13-robust_spaceship_docking.html" },
   },
   {
     id: "pdm-multiagent", category: "school", course: "pdm", titleKey: "pdm.ex14", summaryKey: "pdm.ex14.d",
     img: "assets/img/pdm4ar/multiagent-start.png", alt: "Simulator view with four robots, six goals, two collection zones and obstacles",
-    skills: ["multi-agent", "planning", "python"], statusKey: "pdm.wip",
+    skills: ["multi-agent", "planning"], algos: ["A*", "Pure pursuit"], statusKey: "pdm.wip",
     detail: { body: "proj.multiagent.body", cap: "proj.multiagent.cap", link: PDM_STATEMENT + "14-multiagent_collection.html" },
   },
 
@@ -154,25 +155,25 @@ const portfolioProjects = [
   {
     id: "pai-gp", category: "school", course: "pai", titleKey: "proj.gp.title", summaryKey: "proj.gp.summary",
     img: "assets/img/pai/gp.svg", alt: "Gaussian process with its uncertainty band",
-    skills: ["gp", "python"],
+    skills: ["gp"], algos: ["k-means"],
     detail: { heading: "proj.h.approach", body: "proj.gp.body", cap: "pai.cap.gp" },
   },
   {
     id: "pai-swag", category: "school", course: "pai", titleKey: "proj.swag.title", summaryKey: "proj.swag.summary",
     img: "assets/img/pai/swag.svg", alt: "Class probabilities against a confidence threshold",
-    skills: ["bayes-dl", "pytorch", "python"],
+    skills: ["bayes-dl"], algos: ["SWAG"],
     detail: { heading: "proj.h.approach", body: "proj.swag.body", cap: "proj.swag.cap" },
   },
   {
     id: "pai-bo", category: "school", course: "pai", titleKey: "proj.bo.title", summaryKey: "proj.bo.summary",
     img: "assets/img/pai/safe-bo.svg", alt: "Objective sampled inside a safe region",
-    skills: ["bo", "gp", "python"],
+    skills: ["bo", "gp"],
     detail: { body: "proj.bo.body", cap: "proj.bo.cap" },
   },
   {
     id: "pai-diffusion", category: "school", course: "pai", titleKey: "proj.dppo.title", summaryKey: "proj.dppo.summary",
     img: "assets/img/pai/diffusion.svg", alt: "Routes of a robot around two obstacles to a goal",
-    skills: ["rl", "diffusion", "pytorch", "python"],
+    skills: ["rl", "diffusion"], algos: ["DPPO"],
     detail: { body: "proj.dppo.body", cap: "proj.dppo.cap" },
   },
 
@@ -188,31 +189,31 @@ const portfolioProjects = [
   {
     id: "iacv-compression", category: "school", course: "iacv", titleKey: "iacv.comp.title", summaryKey: "iacv.comp.summary",
     img: "assets/img/iacv/compression-result.png", alt: "Noisy board, its reconstruction from 20 numbers, and the original",
-    skills: ["cv", "python"],
+    skills: ["cv"], algos: ["PCA", "Non-local means"],
     detail: { heading: "proj.h.approach", body: "iacv.comp.body", cap: "iacv.comp.cap" },
   },
   {
     id: "iacv-segmentation", category: "school", course: "iacv", titleKey: "iacv.seg.title", summaryKey: "iacv.seg.summary",
     img: "assets/img/iacv/segmentation.png", alt: "Photo of a cat with strokes on the cat and on the background, above the computed mask and the reference mask",
-    skills: ["cv", "python"],
+    skills: ["cv"], algos: ["k-means"],
     detail: { heading: "proj.h.approach", body: "iacv.seg.body", cap: "iacv.seg.cap" },
   },
   {
     id: "iacv-stereo", category: "school", course: "iacv", titleKey: "iacv.stereo.title", summaryKey: "iacv.stereo.summary",
     img: "assets/img/iacv/stereo-result.jpg", alt: "Left and right views of a classroom, above the computed and the true distance maps",
-    skills: ["cv", "python"],
+    skills: ["cv"], algos: ["NCC"],
     detail: { heading: "proj.h.approach", body: "iacv.stereo.body", cap: "iacv.stereo.cap" },
   },
   {
     id: "iacv-classification", category: "school", course: "iacv", titleKey: "iacv.cls.title", summaryKey: "iacv.cls.summary",
     img: "assets/img/iacv/classification.png", alt: "Photos of a mountain, buildings and a forest going through a convolutional neural network, which names each scene",
-    skills: ["cv", "pytorch", "python"],
+    skills: ["cv"], algos: ["CNN"],
     detail: { heading: "proj.h.approach", body: "iacv.cls.body", cap: "iacv.cls.cap" },
   },
   {
     id: "iacv-transfer", category: "school", course: "iacv", titleKey: "iacv.tl.title", summaryKey: "iacv.tl.summary",
     img: "assets/img/iacv/transfer-samples.png", alt: "Eighteen very small photos of animals and vehicles, each with its class name",
-    skills: ["cv", "pytorch", "python"],
+    skills: ["cv"],
     detail: { body: "iacv.tl.body", cap: "iacv.tl.cap" },
   },
 
@@ -256,6 +257,12 @@ function skillById(id) {
   return portfolioSkills.find((s) => s.id === id);
 }
 
+// Algorithms shown after the skills. They are plain tags: no entry in the skill index.
+// Names are used as is, except "algoname.*" keys, which are looked up in i18n.js.
+function projectAlgos(project) {
+  return (project.algos || []).map((name) => (name.startsWith("algoname.") ? t(name) : name));
+}
+
 function projectTitle(project) {
   return project.titleKey ? t(project.titleKey) : project.title;
 }
@@ -265,7 +272,8 @@ function projectHref(project) {
 }
 
 function projectsUsing(skillId) {
-  return portfolioProjects.filter((project) => project.skills.includes(skillId));
+  // Projects still in progress (statusKey) are left out of the skill index and pages.
+  return portfolioProjects.filter((project) => !project.statusKey && project.skills.includes(skillId));
 }
 
 function projectsOfCourse(courseId) {
@@ -355,6 +363,7 @@ function buildMiniCard(project, { showContext = false, showYear = false } = {}) 
     const skill = skillById(id);
     if (skill) tags.append(el("span", "", skillLabel(skill)));
   });
+  projectAlgos(project).forEach((name) => tags.append(el("span", "", name)));
   body.append(tags);
 
   card.append(media, body);
@@ -422,12 +431,16 @@ function buildProjectPage(root) {
   const tags = root.querySelector("#project-tags");
   tags.replaceChildren(
     ...project.skills.map((sid) => {
+      const label = skillLabel(skillById(sid));
+      // No link when the skill has no page (only used by projects in progress).
+      if (!projectsUsing(sid).length) return el("li", "", label);
       const li = el("li");
-      const a = el("a", "", skillLabel(skillById(sid)));
+      const a = el("a", "", label);
       a.href = `skills.html?s=${encodeURIComponent(sid)}`;
       li.append(a);
       return li;
-    })
+    }),
+    ...projectAlgos(project).map((name) => el("li", "", name))
   );
 
   const facts = [
@@ -553,6 +566,7 @@ function overviewRow(project) {
     const skill = skillById(id);
     if (skill) list.append(el("span", "", skillLabel(skill)));
   });
+  projectAlgos(project).forEach((name) => list.append(el("span", "", name)));
   skills.append(list);
 
   // Personal projects show their year in the last column, school projects their grade.
