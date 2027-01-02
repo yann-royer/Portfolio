@@ -147,7 +147,7 @@ const portfolioProjects = [
   {
     id: "pdm-multiagent", category: "school", course: "pdm", titleKey: "pdm.ex14", summaryKey: "pdm.ex14.d",
     img: "assets/img/pdm4ar/multiagent-start.png", alt: "Simulator view with four robots, six goals, two collection zones and obstacles",
-    skills: ["multi-agent", "planning"], algos: ["A*", "Pure pursuit"], statusKey: "pdm.wip",
+    skills: ["multi-agent", "planning"], algos: ["A*", "Pure pursuit"],
     detail: { body: "proj.multiagent.body", cap: "proj.multiagent.cap", link: PDM_STATEMENT + "14-multiagent_collection.html" },
   },
 
@@ -213,7 +213,7 @@ const portfolioProjects = [
   {
     id: "iacv-transfer", category: "school", course: "iacv", titleKey: "iacv.tl.title", summaryKey: "iacv.tl.summary",
     img: "assets/img/iacv/transfer-samples.png", alt: "Eighteen very small photos of animals and vehicles, each with its class name",
-    skills: ["cv"],
+    skills: ["cv"], algos: ["ResNet-18", "Fine-tuning"],
     detail: { body: "iacv.tl.body", cap: "iacv.tl.cap" },
   },
 
